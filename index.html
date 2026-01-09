@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frederick Swingle | AI105X Personal Website</title>
+
+<style>
+:root {
+    --freeze-purple:#e5eaf5;
+    --medium-purple:#d0bdf4;
+    --purple-pain:#8458B3;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+    background:linear-gradient(120deg,var(--freeze-purple),var(--medium-purple),#ffffff);
+    color:#2e2e2e;
+}
+
+/* NAV */
+nav {
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 80px;
+    background:rgba(132,88,179,0.95);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+nav .name {
+    color:white;
+    font-size:1.4em;
+    font-weight:bold;
+}
+
+nav a {
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero {
+    padding:160px 120px 120px;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:80px;
+    max-width:1500px;
+    margin:auto;
+    align-items:center;
+}
+
+.hero img {
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.25);
+}
+
+.hero-text h1 {
+    font-size:3.4em;
+    margin:0;
+    color:var(--purple-pain);
+}
+
+.hero-text p {
+    margin-top:20px;
+    font-size:1.15em;
+    line-height:1.7;
+}
+
+/* CONTENT */
+.content {
+    max-width:1500px;
+    margin:auto;
+    padding:60px 120px;
+}
+
+.section {
+    margin-bottom:140px;
+}
+
+.section-title {
+    font-size:2.2em;
+    color:var(--purple-pain);
+    margin-bottom:30px;
+}
+
+/* 🚑 LESSON ANIMATION */
+.lesson-zone {
+    position: relative;
+    height: 220px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 30px;
+}
+
+.lesson-card {
+    position: absolute;
+    left: 40px;
+    top: 45px;
+    background: white;
+    padding: 18px 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 1.2s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+.lesson-card.hidden {
+    opacity: 0;
+}
+
+.rescue-unit {
+    position: absolute;
+    top: 100px;
+    left: -180px;
+    display: flex;
+    align-items: center;
+    font-size: 2em;
+    z-index: 5;
+    animation: rescueRun 10s ease-in-out infinite;
+}
+
+.stretcher {
+    margin-left: -18px;
+    z-index: -1;
+}
+
+/* Smooth arrival → pause → depart */
+@keyframes rescueRun {
+    0%   { left: -180px; }
+    25%  { left: 260px; }   /* arrive */
+    50%  { left: 260px; }   /* pause for reading */
+    75%  { left: 260px; }   /* pause while loading */
+    100% { left: 110%; }    /* leave */
+}
+
+/* GITHUB */
+.github-box {
+    max-width: 900px;
+    font-size: 1.15em;
+    line-height: 1.8;
+}
+
+.github-link {
+    display:inline-block;
+    margin-top:24px;
+    padding:14px 36px;
+    background:var(--purple-pain);
+    color:white;
+    border-radius:36px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* EXPERIENCES */
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:60px;
+}
+
+.gallery-item {
+    background:white;
+    border-radius:16px;
+    padding:18px;
+    box-shadow:0 18px 35px rgba(0,0,0,0.15);
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity .6s ease, transform .6s ease;
+}
+
+.gallery-item.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.gallery-item img {
+    width:100%;
+    border-radius:12px;
+    margin-bottom:12px;
+}
+
+/* CLOCK */
+.floating-clock {
+    position:fixed;
+    bottom:20px;
+    right:25px;
+    background:rgba(132,88,179,0.9);
+    color:white;
+    padding:10px 16px;
+    border-radius:12px;
+    font-size:.9em;
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:60px 0 40px;
+    color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="name">Frederick Swingle</div>
+    <div>
+        <a href="#lessons">AI105X</a>
+        <a href="#github">GitHub</a>
+        <a href="#experiences">Experiences</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <img src="Swingle.jpg" alt="Frederick Swingle">
+    <div class="hero-text">
+        <h1>Frederick Swingle</h1>
+        <p>
+            Cadet Company F1 · Sanford, North Carolina<br>
+            Interests include leadership, service, and learning through experience.
+        </p>
+    </div>
+</section>
+
+<div class="content">
+
+<!-- LESSONS -->
+<section class="section" id="lessons">
+<div class="section-title">AI105X — Lesson 1 Takeaways</div>
+
+<div class="lesson-zone">
+    <div class="lesson-card" id="lessonCard">
+        <ul>
+            <li>AI output reflects the clarity of guidance it receives</li>
+            <li>Creativity increases when intent is clear</li>
+            <li>Iteration matters more than first attempts</li>
+            <li>Responsibility always remains human</li>
+        </ul>
+    </div>
+
+    <div class="rescue-unit">
+        🚑<span class="stretcher">🛏️</span>
+    </div>
+</div>
+</section>
+
+<!-- GITHUB -->
+<section class="section" id="github">
+<div class="section-title">GitHub & Technical Exploration</div>
+<div class="github-box">
+    <p>
+        I use GitHub as a workspace for learning and experimentation rather than a traditional portfolio.
+        It allows me to explore systems-level thinking, hardware-related projects, and open-source tools
+        while understanding how complex systems are built and maintained.
+    </p>
+    <a class="github-link" href="https://github.com" target="_blank">Visit My GitHub</a>
+</div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="section" id="experiences">
+<div class="section-title">Experiences & Moments</div>
+
+<div class="gallery">
+    <div class="gallery-item"><img src="sandhurst.jpg"><p>Sandhurst team placing top ten.</p></div>
+    <div class="gallery-item"><img src="emt.jpg"><p>Volunteering as an EMT with CERTT.</p></div>
+    <div class="gallery-item"><img src="f1-mascot.jpg"><p>F1 patch design and mascot moment.</p></div>
+    <div class="gallery-item"><img src="usmaps-ball.jpg"><p>USMAPS ball and friendships.</p></div>
+    <div class="gallery-item"><img src="travel.jpg"><p>Traveling across the United States with my brother.</p></div>
+    <div class="gallery-item"><img src="water.jpg"><p>Time outdoors and on the water.</p></div>
+    <div class="gallery-item"><img src="deployment.jpg"><p>Serving as an Army medic and learning to lead through care.</p></div>
+</div>
+</section>
+
+</div>
+
+<footer>© Frederick Swingle</footer>
+
+<div class="floating-clock" id="clock"></div>
+
+<script>
+/* CLOCK */
+function updateClock(){
+    const now=new Date();
+    document.getElementById("clock").textContent =
+        now.toLocaleDateString()+" • "+now.toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+/* SCROLL REVEAL */
+const items=document.querySelectorAll('.gallery-item');
+const reveal=()=>{
+    items.forEach(item=>{
+        if(item.getBoundingClientRect().top < window.innerHeight*0.85){
+            item.classList.add('visible');
+        }
+    });
+};
+window.addEventListener('scroll',reveal);
+reveal();
+
+/* 🚑 SYNC TEXT WITH AMBULANCE */
+const lesson = document.getElementById("lessonCard");
+
+setInterval(() => {
+    lesson.style.transform = "translateX(240px)";
+    setTimeout(() => lesson.classList.add("hidden"), 3000);
+    setTimeout(() => {
+        lesson.style.transform = "translateX(0)";
+        lesson.classList.remove("hidden");
+    }, 7000);
+}, 10000);
+</script>
+
+</body>
+</html>
